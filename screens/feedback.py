@@ -29,11 +29,12 @@ def render():
     else:
         theme.warning('The developer has not configured a support email yet. You can prepare and copy your feedback below, but email delivery is unavailable until they configure MODELCRAFT_SUPPORT_EMAIL.')
     with st.form('modelcraft_feedback_form', clear_on_submit=False):
-        category = st.selectbox('What is your message about?', support.CATEGORIES)
+        category = st.selectbox('What is your message about?', support.CATEGORIES, key='feedback_category')
         reply = st.text_input('Your email (optional, for a reply)', max_chars=254,
-                              placeholder='you@example.com')
+                              placeholder='you@example.com', key='feedback_reply')
         message = st.text_area('Describe your question or suggestion', max_chars=1500,
-                               height=150, placeholder='What could ModelCraft explain or improve?')
+                               height=150, placeholder='What could ModelCraft explain or improve?',
+                               key='feedback_message')
         submitted = st.form_submit_button('Prepare email', type='primary')
     if submitted:
         try:

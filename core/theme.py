@@ -194,6 +194,70 @@ def apply_theme(theme):
     [data-testid="stFileUploader"] section {background:PANEL!important;border-color:BORDER!important}
     [data-testid="stDataFrame"] {border:1px solid BORDER!important}
     .stTabs [data-baseweb="tab-highlight"] {background:ACCENT!important}
+    /* MODELCRAFT FORM CONTRAST: the Streamlit base config is Light even when
+       ModelCraft's own dark preference is selected. Nested BaseWeb elements and
+       Chrome autofill otherwise keep pale inputs inside dark panels.
+       Scope feedback fields with stable user-defined widget keys, and use
+       st* widget types as a fallback for inputs elsewhere in the app. */
+    .st-key-feedback_category [data-baseweb="select"] > div,
+    .st-key-feedback_category [role="combobox"],
+    [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+    .st-key-feedback_reply [data-baseweb="input"],
+    .st-key-feedback_reply [data-baseweb="base-input"],
+    [data-testid="stTextInput"] [data-baseweb="input"],
+    [data-testid="stTextInput"] [data-baseweb="base-input"],
+    .st-key-feedback_message [data-baseweb="textarea"],
+    .st-key-feedback_message [data-baseweb="base-input"],
+    [data-testid="stTextArea"] [data-baseweb="textarea"],
+    [data-testid="stTextArea"] [data-baseweb="base-input"] {
+       background-color:PANEL!important;
+       border-color:BORDER!important;
+       color:TEXT!important;
+       -webkit-text-fill-color:TEXT!important;
+    }
+    /* Text fields themselves must inherit the matching panel and ink. */
+    .st-key-feedback_reply input, .st-key-feedback_message textarea,
+    [data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea,
+    [data-testid="stSelectbox"] input {
+       background-color:PANEL!important;
+       color:TEXT!important;
+       -webkit-text-fill-color:TEXT!important;
+       caret-color:TEXT!important;
+    }
+    /* The light-blue Chrome autofill overlay requires an inset shadow, not
+       merely background-color. This works with both Light and Dark palettes. */
+    .st-key-feedback_reply input:-webkit-autofill,
+    [data-testid="stTextInput"] input:-webkit-autofill,
+    [data-testid="stTextArea"] textarea:-webkit-autofill {
+       -webkit-box-shadow:0 0 0 1000px PANEL inset!important;
+       box-shadow:0 0 0 1000px PANEL inset!important;
+       -webkit-text-fill-color:TEXT!important;
+       caret-color:TEXT!important;
+    }
+    .st-key-feedback_reply input::placeholder,
+    .st-key-feedback_message textarea::placeholder,
+    [data-testid="stTextInput"] input::placeholder,
+    [data-testid="stTextArea"] textarea::placeholder {
+       color:MUTED!important;
+       -webkit-text-fill-color:MUTED!important;
+       opacity:1!important;
+    }
+    .st-key-feedback_reply input::selection,
+    .st-key-feedback_message textarea::selection,
+    [data-testid="stTextInput"] input::selection,
+    [data-testid="stTextArea"] textarea::selection {
+       background:ACCENT!important;color:BUTTON_TEXT!important;
+       -webkit-text-fill-color:BUTTON_TEXT!important;
+    }
+    .st-key-feedback_category [data-baseweb="select"] svg,
+    [data-testid="stSelectbox"] [data-baseweb="select"] svg {
+       color:TEXT!important;fill:TEXT!important;
+    }
+    [data-baseweb="popover"] [role="listbox"],
+    [data-baseweb="popover"] [role="option"],
+    [data-baseweb="menu"] [role="option"] {
+       background-color:PANEL!important;color:TEXT!important;
+    }
     hr {border-color:BORDER!important}
     </style>'''.replace('BG',p['bg']).replace('PANEL',p['panel'])
         .replace('SIDEBAR',p['sidebar']).replace('BUTTON_TEXT',p['button_text'])
