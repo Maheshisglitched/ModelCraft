@@ -1,0 +1,316 @@
+[
+  {
+    "id": "ml-basics",
+    "title": "What is machine learning?",
+    "goal": "Explain what learning from examples means.",
+    "sections": [
+      {
+        "heading": "The idea",
+        "body": "Machine learning uses examples to learn a mapping or a pattern rather than hard-coding every decision. A model learns from a training dataset and generates predictions for new inputs."
+      },
+      {
+        "heading": "Two main problem types",
+        "body": "Supervised learning uses known targets. Classification predicts categories; regression predicts continuous numbers. Unsupervised learning discovers patterns without labeled targets."
+      },
+      {
+        "heading": "Try thinking like a scientist",
+        "body": "Before selecting an algorithm, define the question, how the target is collected, and what a useful prediction would change."
+      }
+    ],
+    "quiz": [
+      {
+        "prompt": "Which task predicts house price?",
+        "options": [
+          "Classification",
+          "Regression",
+          "Clustering"
+        ],
+        "answer": "Regression",
+        "explanation": "Prices are continuous numerical outcomes."
+      },
+      {
+        "prompt": "Which method needs labeled targets?",
+        "options": [
+          "Supervised learning",
+          "Unsupervised learning"
+        ],
+        "answer": "Supervised learning",
+        "explanation": "Supervised examples have known answers."
+      }
+    ]
+  },
+  {
+    "id": "features-target",
+    "title": "Features and targets",
+    "goal": "Distinguish input variables from the outcome.",
+    "sections": [
+      {
+        "heading": "Rows and columns",
+        "body": "Each row usually represents an observation. Each feature column contains information available when making a prediction."
+      },
+      {
+        "heading": "The target",
+        "body": "The target (label) is what you want to predict. For a student-score dataset, hours studied might be a feature and the final score a target."
+      },
+      {
+        "heading": "Prevent leakage",
+        "body": "Never add the target itself—or a value calculated using the future answer—to your inputs. Also review IDs and time-derived information carefully."
+      }
+    ],
+    "quiz": [
+      {
+        "prompt": "You want to predict exam marks. Which is the target?",
+        "options": [
+          "Study hours",
+          "Attendance",
+          "Exam marks"
+        ],
+        "answer": "Exam marks",
+        "explanation": "The target is the answer to predict."
+      },
+      {
+        "prompt": "Should a target-derived column be an input?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "explanation": "That would leak the answer into training."
+      }
+    ]
+  },
+  {
+    "id": "data-quality",
+    "title": "Dataset quality and preprocessing",
+    "goal": "Understand missing values, outliers and transformations.",
+    "sections": [
+      {
+        "heading": "Inspect before training",
+        "body": "Check missing cells, duplicate records, data types, value ranges, category counts and potentially sensitive/identifying fields."
+      },
+      {
+        "heading": "Imputation and encoding",
+        "body": "Numerical missing values may use median imputation; categories may use mode imputation. One-hot encoding turns a category into binary indicator features."
+      },
+      {
+        "heading": "Fit within the pipeline",
+        "body": "Compute imputation, encoding and scaling parameters on the training fold only, then apply them to validation/test data. Otherwise the evaluation leaks information."
+      }
+    ],
+    "quiz": [
+      {
+        "prompt": "When should you calculate the training median?",
+        "options": [
+          "Before train/test split on all rows",
+          "Within the training pipeline"
+        ],
+        "answer": "Within the training pipeline",
+        "explanation": "Fit preprocessing using training observations only."
+      },
+      {
+        "prompt": "What transforms categories into model-readable values?",
+        "options": [
+          "Encoding",
+          "Overfitting"
+        ],
+        "answer": "Encoding",
+        "explanation": "Most scikit-learn estimators expect numeric inputs."
+      }
+    ]
+  },
+  {
+    "id": "regression",
+    "title": "Regression fundamentals",
+    "goal": "Explain numeric prediction and error metrics.",
+    "sections": [
+      {
+        "heading": "Predicting numbers",
+        "body": "Regression predicts a continuous number. Linear regression models additive linear relationships; trees and forests can capture nonlinear patterns."
+      },
+      {
+        "heading": "MAE and RMSE",
+        "body": "MAE is the typical absolute error in target units. RMSE penalizes large errors more strongly. Lower generally means better, evaluated on unseen data."
+      },
+      {
+        "heading": "R²",
+        "body": "An R² of 1 is a perfect fit, zero is equivalent to predicting the test target mean, and a negative value is worse than that baseline."
+      }
+    ],
+    "quiz": [
+      {
+        "prompt": "Which metric is in the same units as the target?",
+        "options": [
+          "MAE",
+          "R²"
+        ],
+        "answer": "MAE",
+        "explanation": "MAE directly averages absolute prediction errors."
+      },
+      {
+        "prompt": "Can R² be negative?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "explanation": "A model can perform worse than the target-mean baseline."
+      }
+    ]
+  },
+  {
+    "id": "classification",
+    "title": "Classification fundamentals",
+    "goal": "Understand categories, probabilities and decisions.",
+    "sections": [
+      {
+        "heading": "Predicting categories",
+        "body": "Binary classification predicts one of two classes, while multiclass classification predicts one of several classes. Logistic regression estimates class probabilities."
+      },
+      {
+        "heading": "Thresholds",
+        "body": "A probability threshold converts a predicted probability to a class. Changing it trades off false positives and false negatives; 0.5 is not always best."
+      },
+      {
+        "heading": "Imbalanced data",
+        "body": "If 95% of records are negative, predicting negative every time achieves 95% accuracy but detects no positive cases. Inspect recall, F1 and the confusion matrix."
+      }
+    ],
+    "quiz": [
+      {
+        "prompt": "What matters when missing a positive case is expensive?",
+        "options": [
+          "Recall",
+          "Training time"
+        ],
+        "answer": "Recall",
+        "explanation": "High recall means fewer actual positives are missed."
+      },
+      {
+        "prompt": "Can 95% accuracy still be misleading?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "explanation": "Class imbalance can hide weak minority-class performance."
+      }
+    ]
+  },
+  {
+    "id": "algorithms",
+    "title": "Algorithms and their assumptions",
+    "goal": "Choose baselines and understand trade-offs.",
+    "sections": [
+      {
+        "heading": "Linear models",
+        "body": "Logistic and linear regression are fast, interpretable baselines. They may underfit complex nonlinear relationships."
+      },
+      {
+        "heading": "Trees and ensembles",
+        "body": "Decision trees create understandable rules but may overfit. Random forests average many trees; boosting learns a sequence of corrections."
+      },
+      {
+        "heading": "Similarity and probability",
+        "body": "KNN uses distance and benefits from feature scaling. Gaussian Naive Bayes assumes approximate feature independence and conditional Gaussian shapes."
+      }
+    ],
+    "quiz": [
+      {
+        "prompt": "Which algorithm relies on distances?",
+        "options": [
+          "KNN",
+          "Decision Tree"
+        ],
+        "answer": "KNN",
+        "explanation": "KNN compares nearby points."
+      },
+      {
+        "prompt": "What can reduce individual tree variance?",
+        "options": [
+          "Random Forest",
+          "Increasing tree depth without limit"
+        ],
+        "answer": "Random Forest",
+        "explanation": "Averaging many trees can stabilize predictions."
+      }
+    ]
+  },
+  {
+    "id": "validation",
+    "title": "Training, validation and testing",
+    "goal": "Explain model selection without test-set leakage.",
+    "sections": [
+      {
+        "heading": "Training versus evaluation",
+        "body": "Training learns parameters. Validation is for selecting algorithms and hyperparameters. Testing evaluates the finally selected approach."
+      },
+      {
+        "heading": "Cross-validation",
+        "body": "K-fold CV trains and validates on multiple development splits. For classification with enough observations, stratified folds preserve class proportions."
+      },
+      {
+        "heading": "Overfitting",
+        "body": "A model may memorize idiosyncrasies of the training set. A large train–validation performance gap or unstable folds can signal poor generalization."
+      }
+    ],
+    "quiz": [
+      {
+        "prompt": "Which split chooses hyperparameters?",
+        "options": [
+          "Validation",
+          "Final test"
+        ],
+        "answer": "Validation",
+        "explanation": "Repeatedly inspecting the final test set biases evaluation."
+      },
+      {
+        "prompt": "What is refitted inside every CV fold?",
+        "options": [
+          "Preprocessing and estimator",
+          "Only the estimator"
+        ],
+        "answer": "Preprocessing and estimator",
+        "explanation": "Both preprocessing and modeling must be trained per fold."
+      }
+    ]
+  },
+  {
+    "id": "interpretability",
+    "title": "Explainable and responsible ML",
+    "goal": "Interpret predictions without claiming causation.",
+    "sections": [
+      {
+        "heading": "Global behavior",
+        "body": "Feature importance highlights which inputs the model uses, but the importance measure depends on the model and method."
+      },
+      {
+        "heading": "Individual predictions",
+        "body": "A controlled what-if experiment changes one input and observes model output. It describes model sensitivity, not the effect of a real-world intervention."
+      },
+      {
+        "heading": "Practical limits",
+        "body": "Data quality, leakage, distribution shift and bias can reduce reliability. Never guarantee a prediction or confuse correlation with causation."
+      }
+    ],
+    "quiz": [
+      {
+        "prompt": "Does high feature importance prove causation?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "explanation": "Association and model reliance do not prove a causal effect."
+      },
+      {
+        "prompt": "Is a model output always certain?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "explanation": "Predictions have limitations and may fail on unfamiliar data."
+      }
+    ]
+  }
+]
